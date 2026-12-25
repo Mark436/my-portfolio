@@ -1,0 +1,15 @@
+// Solo archivos estáticos: el `dist/` que genera `astro build`. Sin código de Worker.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portafolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Usa tu src/pages/404.astro para las rutas que no existen.
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    // https://portafolio-dev.<tu-subdominio>.workers.dev
+    "dev": { "name": "portafolio-dev" }
+  }
+}

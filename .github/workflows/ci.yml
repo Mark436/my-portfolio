@@ -1,0 +1,50 @@
+# push a dev → https://portafolio-dev.marcosochoa.workers.dev · push a master → https://portafolio.marcosochoa.workers.dev · PR → solo revisa
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10 # package.json no trae "packageManager"; si lo agregas, quita esta línea
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  desplegar:
+    if: github.event_name == 'push'
+    needs: verificar
+    runs-on: ubuntu-latest
+    concurrency:
+      group: desplegar-portafolio-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy ${{ github.ref_name == 'dev' && '--env dev' || '' }}
