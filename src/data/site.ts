@@ -14,9 +14,10 @@ export const CONTACT = {
   GITHUB: "mark436",
 };
 
-/** Enlaces del header. Cada href debe apuntar a una sección de la página. */
+/** Enlaces del header. Apuntan a una sección de la página o a otro sitio. */
 export const NAV_ITEMS: NavItem[] = [
   { href: "#proyectos", content: "Proyectos" },
+  { href: "https://prototipos.marcosochoa.dev", content: "Prototipos" },
   { href: "#sobre-mi", content: "Sobre mi" },
   { href: "#skills", content: "Skills" },
 ];
