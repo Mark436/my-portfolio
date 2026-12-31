@@ -1,5 +1,6 @@
 import type { Project } from "./types";
 import previewStudia from "@/assets/proyectos/studia.png";
+import previewPrototipos from "@/assets/proyectos/prototipos.jpg";
 import previewInterfazLED from "@/assets/proyectos/interfazLED.png";
 
 export const PROYECTOS: Project[] = [
@@ -12,6 +13,15 @@ export const PROYECTOS: Project[] = [
     chips: ["React", "Tailwindcss", "Go"],
     github: "https://github.com/mark436/studia",
     preview: "https://studiaaa.netlify.app/?demo",
+  },
+  {
+    id: "prototipos",
+    tag: "2026 · Sitios de muestra",
+    title: "Prototipos para negocios",
+    desc: "Demos de sitios para restaurantes, salones de eventos y tiendas. Los más completos incluyen pedidos en línea, el panel del dueño y un recorrido guiado.",
+    image: previewPrototipos,
+    chips: ["Astro", "Tailwindcss", "TypeScript"],
+    preview: "https://prototipos.marcosochoa.dev",
   },
 /*
   {
