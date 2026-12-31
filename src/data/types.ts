@@ -10,8 +10,8 @@ export interface Project {
   tag: string;
   title: string;
   desc: string;
-  /** Captura del proyecto. Si falta, se usa el placeholder SVG. */
-  image?: ImageMetadata;
+  /** Captura del proyecto: archivo local o URL. Si falta, se usa el placeholder SVG. */
+  image?: ImageMetadata | string;
   chips: string[];
   github?: string | null;
   preview?: string | null;

@@ -21,6 +21,7 @@ const { tag, title, desc, image, chips, github, preview, status, progress } =
       image ? (
         <Image
           src={image}
+          {...(typeof image === "string" && { width: 1600, height: 1200 })}
           alt={`Captura del proyecto ${title}`}
           class="media-shot w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
           loading="lazy"
