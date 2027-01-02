@@ -13,11 +13,9 @@ const { tag, title, desc, image, chips, github, preview, status, progress } =
   project;
 ---
 
-<article
-  class="flex flex-col md:flex-row gap-8 lg:gap-12 fade-up-entry print:break-inside-avoid"
->
+<article class="flex flex-col md:flex-row gap-8 lg:gap-12 fade-up-entry">
   <div
-    class="w-full md:w-5/12 lg:w-1/2 rounded-2xl overflow-hidden border border-divider shadow-sm bg-surface aspect-[8/5] md:aspect-auto print:hidden"
+    class="w-full md:w-5/12 lg:w-1/2 rounded-2xl overflow-hidden border border-divider shadow-sm bg-surface aspect-[8/5] md:aspect-auto"
   >
     {
       image ? (
@@ -34,21 +32,17 @@ const { tag, title, desc, image, chips, github, preview, status, progress } =
     }
   </div>
 
-  <div
-    class="w-full md:w-7/12 lg:w-1/2 flex flex-col justify-center print:w-full"
-  >
-    <div class="flex flex-wrap items-center gap-3 mb-2 print:mb-0">
-      <span class="font-mono text-sm text-muted print:text-xs">{tag}</span>
+  <div class="w-full md:w-7/12 lg:w-1/2 flex flex-col justify-center">
+    <div class="flex flex-wrap items-center gap-3 mb-2">
+      <span class="font-mono text-sm text-muted">{tag}</span>
       <StatusBadge status={status} progress={progress} />
     </div>
 
-    <h3
-      class="text-2xl md:text-3xl font-bold mb-4 text-main tracking-tight print:text-lg print:mb-0"
-    >
+    <h3 class="text-2xl md:text-3xl font-bold mb-4 text-main tracking-tight">
       {title}
     </h3>
 
-    <div class="lista-chips flex flex-wrap gap-2 mb-6 print:mb-0">
+    <div class="flex flex-wrap gap-2 mb-6">
       {
         chips.map((chip) => (
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-divider bg-surface text-main shadow-sm">
@@ -58,27 +52,9 @@ const { tag, title, desc, image, chips, github, preview, status, progress } =
       }
     </div>
 
-    <p
-      class="text-muted text-base md:text-lg mb-8 leading-relaxed print:text-sm print:mb-0"
-    >
-      {desc}
-    </p>
+    <p class="text-muted text-base md:text-lg mb-8 leading-relaxed">{desc}</p>
 
-    <!-- Solo en papel: los enlaces escritos en lugar de los botones. -->
-    <p class="hidden print:block m-0 text-xs text-main">
-      {
-        [github, preview]
-          .filter((url) => url != null)
-          .map((url, i) => (
-            <>
-              {i > 0 && " · "}
-              <a href={url}>{url.replace("https://", "")}</a>
-            </>
-          ))
-      }
-    </p>
-
-    <div class="flex flex-wrap gap-3 mt-auto print:hidden">
+    <div class="flex flex-wrap gap-3 mt-auto">
       {
         github && (
           <a

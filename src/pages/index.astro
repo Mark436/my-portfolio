@@ -8,19 +8,17 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import { CONTACT, INFO } from "@/data/site";
 import { SKILLS } from "@/data/skills";
 import { PROYECTOS } from "@/data/projects";
-
-const correo = CONTACT.MAIL.split("?")[0];
 ---
 
 <Layout title="Marcos Ochoa — Portfolio">
-  <main class="pt-18 sm:pt-18 print:pt-0">
+  <main class="pt-18 sm:pt-18">
     <!-- ---------- HERO ---------- -->
     <section
-      class="pb-14 border-b border-divider transition-colors duration-300 print:border-0 print:pb-0"
+      class="pb-14 border-b border-divider transition-colors duration-300"
       id="hero"
     >
       <div class="max-w-4xl mx-auto px-8">
-        <div class="mb-4 print:hidden">
+        <div class="mb-4">
           <Image
             src={imagen_perfil}
             alt="Marcos Ochoa"
@@ -31,31 +29,21 @@ const correo = CONTACT.MAIL.split("?")[0];
         </div>
 
         <h1
-          class="font-mono font-bold text-5xl md:text-7xl leading-none tracking-tight m-0 mb-4 text-main print:text-4xl print:mb-2"
+          class="font-mono font-bold text-5xl md:text-7xl leading-none tracking-tight m-0 mb-4 text-main"
         >
           Marcos Ochoa
         </h1>
 
         <p
-          class="text-lg md:text-xl text-muted max-w-2xl m-0 mb-10 leading-relaxed font-sans print:text-base print:max-w-none print:mb-2"
+          class="text-lg md:text-xl text-muted max-w-2xl m-0 mb-10 leading-relaxed font-sans"
         >
-          Desarrollador <strong
-            class="text-blue-400 font-bold text-2xl print:text-base"
+          Desarrollador <strong class="text-blue-400 font-bold text-2xl"
             >full-stack</strong
           > enfocado en sistemas web y automatización. Estudiante de ingeniería en
           el tecnológico de hermosillo
         </p>
 
-        <!-- Solo en papel: los botones no se imprimen, así que van los datos escritos. -->
-        <p class="hidden print:block m-0 text-sm text-main">
-          <a href={`mailto:${correo}`}>{correo}</a> ·
-          <a href={`https://github.com/${CONTACT.GITHUB}`}
-            >github.com/{CONTACT.GITHUB}</a
-          > ·
-          <a href={Astro.site?.href}>{Astro.site?.host}</a>
-        </p>
-
-        <div class="flex flex-wrap items-center gap-4 print:hidden">
+        <div class="flex flex-wrap items-center gap-4">
           <a
             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-sans text-sm font-medium transition-all duration-200 border shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm bg-primary text-primary-fg border-primary hover:opacity-90"
             href={`mailto:${CONTACT.MAIL}`}
@@ -68,13 +56,6 @@ const correo = CONTACT.MAIL.split("?")[0];
           >
             Ver proyectos
           </a>
-          <button
-            id="pdf-btn"
-            type="button"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-sans text-sm font-medium transition-all duration-200 border shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm bg-surface text-main border-divider hover:bg-bg cursor-pointer"
-          >
-            Guardar en PDF
-          </button>
 
           <span class="hidden sm:inline w-px h-8 bg-divider mx-2"></span>
 
@@ -93,12 +74,39 @@ const correo = CONTACT.MAIL.split("?")[0];
       </div>
     </section>
 
+    <!-- ---------- PROYECTOS ---------- -->
+    <section
+      id="proyectos"
+      class="max-w-4xl mx-auto px-8 pt-16 pb-8 scroll-mt-24"
+    >
+      <SectionHeading title="Proyectos" class="mb-10">
+        <svg
+          class="text-main"
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><polyline points="16 18 22 12 16 6"></polyline><polyline
+            points="8 6 2 12 8 18"></polyline></svg
+        >
+      </SectionHeading>
+
+      <div class="flex flex-col gap-16 border-b border-divider pb-16">
+        {PROYECTOS.map((proyecto) => <ProjectCard project={proyecto} />)}
+      </div>
+    </section>
+
     <!-- ---------- SOBRE MÍ ---------- -->
     <section
       id="sobre-mi"
-      class="max-w-4xl mx-auto px-8 pt-16 pb-8 scroll-mt-24 print:pt-4 print:pb-0"
+      class="max-w-4xl mx-auto px-8 pt-8 pb-8 scroll-mt-24"
     >
-      <SectionHeading title="Sobre mí" class="mb-8 print:mb-2">
+      <SectionHeading title="Sobre mí" class="mb-8">
         <svg
           class="text-main"
           xmlns="http://www.w3.org/2000/svg"
@@ -117,12 +125,10 @@ const correo = CONTACT.MAIL.split("?")[0];
         >
       </SectionHeading>
 
-      <div
-        class="flex flex-col md:flex-row gap-12 lg:gap-16 fade-up-entry print:flex-row print:gap-8"
-      >
+      <div class="flex flex-col md:flex-row gap-12 lg:gap-16 fade-up-entry">
         <!-- Texto Descriptivo -->
         <div
-          class="w-full md:w-1/2 text-lg text-muted leading-relaxed flex flex-col gap-5 print:w-3/5 print:text-sm print:gap-2"
+          class="w-full md:w-1/2 text-lg text-muted leading-relaxed flex flex-col gap-5"
         >
           <p>
             Me apasiona la union del desarrollo web y la automatización de
@@ -139,18 +145,18 @@ const correo = CONTACT.MAIL.split("?")[0];
         </div>
 
         <!-- Tabla de Información -->
-        <div class="w-full md:w-1/2 print:w-2/5">
+        <div class="w-full md:w-1/2">
           <div
-            class="bg-surface border border-divider rounded-2xl p-6 md:p-8 shadow-sm print:border-0 print:p-0 print:shadow-none"
+            class="bg-surface border border-divider rounded-2xl p-6 md:p-8 shadow-sm"
           >
-            <ul class="flex flex-col gap-4 m-0 p-0 list-none print:gap-0">
+            <ul class="flex flex-col gap-4 m-0 p-0 list-none">
               {
                 INFO.map((item) => (
-                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 border-b border-divider last:border-0 last:pb-0 first:pt-0 print:flex-row print:justify-between print:py-1">
-                    <span class="font-mono text-sm text-muted mb-1 sm:mb-0 print:text-xs">
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 border-b border-divider last:border-0 last:pb-0 first:pt-0">
+                    <span class="font-mono text-sm text-muted mb-1 sm:mb-0">
                       {item.label}
                     </span>
-                    <span class="font-medium text-main text-base print:text-sm">
+                    <span class="font-medium text-main text-base">
                       {item.value}
                     </span>
                   </li>
@@ -163,11 +169,8 @@ const correo = CONTACT.MAIL.split("?")[0];
     </section>
 
     <!-- ---------- SKILLS ---------- -->
-    <section
-      id="skills"
-      class="max-w-4xl mx-auto px-8 pt-8 pb-8 scroll-mt-24 print:pt-4 print:pb-0"
-    >
-      <SectionHeading title="Skills & Herramientas" class="mb-8 print:mb-2">
+    <section id="skills" class="max-w-4xl mx-auto px-8 pt-8 pb-16 scroll-mt-24">
+      <SectionHeading title="Skills & Herramientas" class="mb-8">
         <svg
           class="text-main"
           xmlns="http://www.w3.org/2000/svg"
@@ -188,15 +191,15 @@ const correo = CONTACT.MAIL.split("?")[0];
       </SectionHeading>
 
       <div
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-up-entry print:grid-cols-2 print:gap-x-8 print:gap-y-2"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-up-entry"
       >
         {
           Object.entries(SKILLS).map(([category, skillsList]) => (
-            <div class="bg-surface border border-divider rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 print:border-0 print:p-0 print:shadow-none">
-              <h3 class="font-mono text-lg font-bold mb-4 text-main print:text-sm print:mb-0">
+            <div class="bg-surface border border-divider rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <h3 class="font-mono text-base font-bold mb-4 text-main">
                 {category}
               </h3>
-              <ul class="lista-chips flex flex-wrap gap-2 m-0 p-0 list-none">
+              <ul class="flex flex-wrap gap-2 m-0 p-0 list-none">
                 {skillsList.map((skill) => (
                   <li class="px-3 py-1.5 bg-bg border border-divider rounded-lg text-sm font-medium text-muted">
                     {skill}
@@ -208,40 +211,9 @@ const correo = CONTACT.MAIL.split("?")[0];
         }
       </div>
     </section>
-
-    <!-- ---------- PROYECTOS ---------- -->
-    <section
-      id="proyectos"
-      class="max-w-4xl mx-auto px-8 pt-8 pb-16 scroll-mt-24 print:pt-4 print:pb-0"
-    >
-      <SectionHeading title="Proyectos" class="mb-10 print:mb-2">
-        <svg
-          class="text-main"
-          xmlns="http://www.w3.org/2000/svg"
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          ><polyline points="16 18 22 12 16 6"></polyline><polyline
-            points="8 6 2 12 8 18"></polyline></svg
-        >
-      </SectionHeading>
-
-      <div class="flex flex-col gap-16 print:gap-3">
-        {PROYECTOS.map((proyecto) => <ProjectCard project={proyecto} />)}
-      </div>
-    </section>
   </main>
 
   <script>
-    document
-      .getElementById("pdf-btn")
-      ?.addEventListener("click", () => window.print());
-
     document.addEventListener("DOMContentLoaded", () => {
       const entries = document.querySelectorAll(".fade-up-entry");
       if ("IntersectionObserver" in window) {
