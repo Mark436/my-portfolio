@@ -80,7 +80,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     {!no_nav && <Nav />}
 
     <slot />
-    <footer>
+    <footer class="print:hidden">
       inspirado en midudev
     </footer>
   </body>

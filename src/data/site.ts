@@ -16,7 +16,7 @@ export const CONTACT = {
 
 /** Enlaces del header. Cada href debe apuntar a una sección de la página. */
 export const NAV_ITEMS: NavItem[] = [
-  { href: "#proyectos", content: "Proyectos" },
   { href: "#sobre-mi", content: "Sobre mi" },
   { href: "#skills", content: "Skills" },
+  { href: "#proyectos", content: "Proyectos" },
 ];
